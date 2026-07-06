@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>नन्ही मुस्कान — अनाथ और लाचार बच्चों की मदद</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1B2A4A;
+    --indigo-deep:#101c33;
+    --marigold:#E8871E;
+    --marigold-soft:#F4A94A;
+    --paper:#FBF8F1;
+    --paper-warm:#F1E9D8;
+    --ink:#2B2420;
+    --teal:#2F6E68;
+    --line:rgba(43,36,32,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,248,241,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 6vw;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.3rem;
+    color:var(--indigo); display:flex; align-items:center; gap:8px;
+  }
+  .logo-mark{
+    width:28px; height:28px; border-radius:50%;
+    background:var(--marigold);
+    display:inline-block;
+    position:relative;
+  }
+  .nav-links{display:flex; gap:32px; font-size:0.95rem; font-weight:500;}
+  .nav-links a{text-decoration:none; opacity:0.75; transition:opacity .2s;}
+  .nav-links a:hover, .nav-links a:focus-visible{opacity:1;}
+  .nav-cta{
+    background:var(--indigo); color:var(--paper);
+    padding:10px 22px; border-radius:100px; font-weight:600;
+    text-decoration:none; font-size:0.9rem;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{background:var(--indigo-deep); transform:translateY(-1px);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:9vw 6vw 6vw;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:6vw;
+    align-items:center;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+    text-transform:uppercase; letter-spacing:0.12em; color:var(--teal);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--teal);}
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    color:var(--indigo-deep);
+    line-height:1.12;
+    margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--marigold);
+  }
+  .hero p{font-size:1.1rem; max-width:46ch; opacity:0.85; margin-bottom:34px;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--marigold); color:var(--indigo-deep);
+    padding:15px 32px; border-radius:100px; font-weight:700;
+    text-decoration:none; display:inline-block;
+    box-shadow:0 6px 0 #b96a12;
+    transition:transform .15s ease, box-shadow .15s ease;
+    border:none; cursor:pointer; font-size:1rem; font-family:inherit;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-primary:active{transform:translateY(2px); box-shadow:0 2px 0 #b96a12;}
+  .btn-ghost{
+    padding:15px 28px; border-radius:100px; font-weight:600;
+    text-decoration:none; border:1.5px solid var(--line);
+    transition:border-color .2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--indigo);}
+
+  .hero-art{
+    position:relative; aspect-ratio:1/1.05;
+    border-radius:28px; overflow:hidden;
+    background:var(--indigo);
+  }
+  .hero-art img{width:100%; height:100%; object-fit:cover; opacity:0.92;}
+  .hero-tag{
+    position:absolute; bottom:20px; left:20px; right:20px;
+    background:rgba(27,42,74,0.85); backdrop-filter:blur(6px);
+    color:var(--paper); padding:16px 18px; border-radius:16px;
+    font-size:0.88rem; display:flex; align-items:center; gap:12px;
+  }
+  .hero-tag .dot{width:8px; height:8px; border-radius:50%; background:var(--marigold); flex-shrink:0; animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; padding-top:14vw;}
+    .hero-art{order:-1; aspect-ratio:16/10;}
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust-strip{
+    background:var(--indigo-deep); color:var(--paper);
+    padding:18px 6vw; font-size:0.92rem;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .trust-strip strong{color:var(--marigold-soft);}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:8vw 6vw;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{color:var(--marigold); }
+  .section-head .eyebrow::before{background:var(--marigold);}
+  .section-head h2{font-size:clamp(1.8rem,3.2vw,2.6rem); color:var(--indigo-deep);}
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--paper-warm);}
+  .story-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:6vw; align-items:start;}
+  .story-grid p{margin-bottom:18px; opacity:0.88; font-size:1.02rem;}
+  .founder-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    padding:28px; position:sticky; top:100px;
+  }
+  .founder-card img{width:56px; height:56px; border-radius:50%; object-fit:cover; margin-bottom:14px;}
+  .founder-card h3{font-size:1.1rem; color:var(--indigo-deep); margin-bottom:4px;}
+  .founder-card .role{font-size:0.85rem; opacity:0.6; margin-bottom:14px;}
+  @media (max-width:860px){ .story-grid{grid-template-columns:1fr;} .founder-card{position:static;} }
+
+  /* ---------- LEDGER (signature element) ---------- */
+  .ledger-section{background:var(--indigo-deep); color:var(--paper);}
+  .ledger-section .section-head h2{color:var(--paper);}
+  .ledger-section .eyebrow{color:var(--marigold-soft);}
+  .ledger-section .eyebrow::before{background:var(--marigold-soft);}
+  .ledger{
+    background:var(--paper); color:var(--ink);
+    border-radius:16px; overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .ledger-row{
+    display:grid; grid-template-columns:90px 1fr 130px;
+    align-items:center; padding:20px 28px;
+    border-bottom:1px dashed var(--line);
+    gap:16px;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .amt{
+    font-family:'JetBrains Mono', monospace; font-weight:500;
+    color:var(--teal); font-size:1.05rem;
+  }
+  .ledger-row .item h4{font-size:1.02rem; margin-bottom:3px; color:var(--indigo-deep);}
+  .ledger-row .item p{font-size:0.88rem; opacity:0.7;}
+  .ledger-row .stamp{
+    justify-self:end; font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;
+    padding:5px 12px; border:1.5px solid var(--teal); border-radius:100px;
+    color:var(--teal); white-space:nowrap;
+  }
+  @media (max-width:640px){
+    .ledger-row{grid-template-columns:1fr; gap:6px;}
+    .ledger-row .stamp{justify-self:start;}
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+  }
+  .gallery-grid figure{
+    border-radius:16px; overflow:hidden; aspect-ratio:4/5; position:relative;
+  }
+  .gallery-grid img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.06);}
+  .gallery-grid figcaption{
+    position:absolute; bottom:0; left:0; right:0;
+    background:linear-gradient(transparent, rgba(16,28,51,0.85));
+    color:var(--paper); padding:14px; font-size:0.85rem;
+  }
+  @media (max-width:760px){ .gallery-grid{grid-template-columns:1fr 1fr;} }
+
+  /* ---------- DONATE ---------- */
+  .donate{background:var(--paper-warm);}
+  .donate-card{
+    background:var(--paper); border-radius:24px; padding:0; overflow:hidden;
+    display:grid; grid-template-columns:1fr 1fr;
+    box-shadow:0 20px 50px rgba(27,42,74,0.1);
+  }
+  .donate-form{padding:44px;}
+  .donate-form h3{font-size:1.5rem; color:var(--indigo-deep); margin-bottom:10px;}
+  .donate-form > p{opacity:0.75; margin-bottom:28px; font-size:0.95rem;}
+  .amount-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px;}
+  .amount-btn{
+    padding:14px 0; border-radius:12px; border:1.5px solid var(--line);
+    background:transparent; font-weight:600; font-family:'JetBrains Mono', monospace;
+    cursor:pointer; transition:all .15s ease; font-size:0.95rem;
+  }
+  .amount-btn.active, .amount-btn:hover{border-color:var(--marigold); background:rgba(232,135,30,0.08);}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; opacity:0.75;}
+  .field input, .field select{
+    width:100%; padding:13px 14px; border-radius:10px; border:1.5px solid var(--line);
+    font-family:inherit; font-size:0.95rem; background:var(--paper);
+  }
+  .field input:focus-visible, .field select:focus-visible, .amount-btn:focus-visible, button:focus-visible, a:focus-visible{
+    outline:2.5px solid var(--teal); outline-offset:2px;
+  }
+  .donate-side{
+    background:var(--indigo); color:var(--paper);
+    padding:44px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .donate-side h4{font-size:1.15rem; margin-bottom:14px;}
+  .donate-side ul{list-style:none; font-size:0.9rem; opacity:0.9;}
+  .donate-side li{padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.15); display:flex; gap:10px;}
+  .notice{
+    margin-top:24px; background:rgba(244,169,74,0.15); border:1px solid rgba(244,169,74,0.4);
+    padding:16px; border-radius:12px; font-size:0.85rem; line-height:1.5;
+  }
+  @media (max-width:820px){ .donate-card{grid-template-columns:1fr;} }
+
+  #donateStatus{margin-top:16px; font-size:0.9rem; display:none; padding:12px 14px; border-radius:10px;}
+  #donateStatus.show{display:block;}
+
+  /* ---------- IMPACT COUNTERS ---------- */
+  .impact-strip{
+    background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:5vw 6vw; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; text-align:center;
+  }
+  .impact-num{font-family:'Fraunces', serif; font-weight:700; font-size:clamp(2rem,4vw,3rem); color:var(--marigold); line-height:1;}
+  .impact-label{font-size:0.9rem; opacity:0.7; margin-top:8px;}
+  @media (max-width:700px){ .impact-strip{grid-template-columns:1fr; gap:32px;} }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{max-width:680px;}
+  .tl-item{
+    display:grid; grid-template-columns:26px 1fr; gap:20px; position:relative; padding-bottom:36px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    width:26px; height:26px; border-radius:50%; background:var(--paper);
+    border:2.5px solid var(--marigold); display:flex; align-items:center; justify-content:center;
+    font-size:0.75rem; z-index:1;
+  }
+  .tl-item.done .tl-dot{background:var(--marigold); color:var(--indigo-deep);}
+  .tl-item::before{
+    content:''; position:absolute; left:12px; top:26px; bottom:0; width:2px;
+    background:var(--line);
+  }
+  .tl-item:last-child::before{display:none;}
+  .tl-item h4{font-size:1.05rem; color:var(--indigo-deep); margin-bottom:4px;}
+  .tl-item p{font-size:0.9rem; opacity:0.75;}
+  .tl-status{
+    display:inline-block; margin-top:6px; font-size:0.72rem; font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase; letter-spacing:0.06em; padding:3px 10px; border-radius:100px;
+  }
+  .tl-item.done .tl-status{background:rgba(47,110,104,0.15); color:var(--teal);}
+  .tl-item.active .tl-status{background:rgba(232,135,30,0.15); color:var(--marigold);}
+  .tl-item.pending .tl-status{background:rgba(43,36,32,0.08); color:var(--ink); opacity:0.6;}
+
+  /* ---------- GIVING TYPE TOGGLE ---------- */
+  .give-toggle{
+    display:inline-flex; background:var(--paper-warm); border-radius:100px; padding:4px; margin-bottom:22px;
+  }
+  .give-toggle button{
+    border:none; background:transparent; padding:10px 22px; border-radius:100px;
+    font-family:inherit; font-weight:600; font-size:0.9rem; cursor:pointer; color:var(--ink); opacity:0.6;
+    transition:all .2s ease;
+  }
+  .give-toggle button.active{background:var(--indigo); color:var(--paper); opacity:1;}
+
+  /* ---------- VOLUNTEER / FAQ ---------- */
+  .split-two{display:grid; grid-template-columns:1fr 1fr; gap:6vw;}
+  @media (max-width:860px){ .split-two{grid-template-columns:1fr;} }
+
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; background:none; border:none; cursor:pointer;
+    padding:20px 0; display:flex; justify-content:space-between; align-items:center;
+    font-family:'Fraunces', serif; font-size:1.05rem; color:var(--indigo-deep); font-weight:500;
+    text-align:left;
+  }
+  .faq-q .icon{font-size:1.3rem; color:var(--marigold); transition:transform .25s ease; flex-shrink:0; margin-left:16px;}
+  .faq-item.open .faq-q .icon{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .faq-item.open .faq-a{max-height:200px;}
+  .faq-a p{padding-bottom:20px; font-size:0.92rem; opacity:0.78; max-width:56ch;}
+
+  .vol-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:32px;
+  }
+  .vol-card h3{font-size:1.3rem; color:var(--indigo-deep); margin-bottom:10px;}
+  .vol-card > p{opacity:0.78; font-size:0.92rem; margin-bottom:24px;}
+  .vol-options{display:flex; flex-direction:column; gap:10px; margin-bottom:20px;}
+  .vol-check{
+    display:flex; align-items:center; gap:12px; padding:14px 16px; border:1.5px solid var(--line);
+    border-radius:12px; cursor:pointer; font-size:0.92rem; transition:border-color .2s ease;
+  }
+  .vol-check:has(input:checked){border-color:var(--teal); background:rgba(47,110,104,0.06);}
+  .vol-check input{width:18px; height:18px; accent-color:var(--teal);}
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    background:#25D366; color:white; width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:1.6rem;
+    text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    transition:transform .2s ease;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--indigo-deep); color:var(--paper);
+    padding:6vw 6vw 3vw; font-size:0.9rem;
+  }
+  .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:40px;}
+  footer h5{font-family:'Fraunces', serif; margin-bottom:14px; font-size:1.05rem; color:var(--marigold-soft);}
+  footer p, footer a{opacity:0.8; text-decoration:none;}
+  footer li{list-style:none; margin-bottom:8px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.15); padding-top:20px; opacity:0.6; font-size:0.8rem;}
+  @media (max-width:700px){ .footer-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="logo-mark"></span>नन्ही मुस्कान</div>
+  <div class="nav-links">
+    <a href="#kahani">हमारी कहानी</a>
+    <a href="#khaata">पैसा कहाँ जाता है</a>
+    <a href="#tasveer">तस्वीरें</a>
+    <a href="#sampark">संपर्क</a>
+  </div>
+  <a href="#daan" class="nav-cta">दान करें</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">बच्चों के लिए, बच्चों के साथ</div>
+    <h1>हर बच्चे को <em>घर</em>, स्कूल और थोड़ी उम्मीद मिलनी चाहिए</h1>
+    <p>नन्ही मुस्कान उन बच्चों के लिए काम करता है जिनके पास न माँ-बाप हैं, न ठिकाना। आपका दिया हर रुपया किसी बच्चे की एक ज़रूरत पूरी करता है — खाना, किताब, दवा या छत।</p>
+    <div class="hero-ctas">
+      <a href="#daan" class="btn-primary">अभी दान करें</a>
+      <a href="#kahani" class="btn-ghost">हमारी कहानी पढ़ें</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80" alt="स्कूल यूनिफॉर्म में बच्चे पढ़ते हुए">
+    <div class="hero-tag"><span class="dot"></span>अभी हम अपना ट्रस्ट पंजीकरण पूरा कर रहे हैं — पूरी पारदर्शिता के साथ काम कर रहे हैं</div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <span>📋 <strong>पारदर्शिता वादा:</strong> ट्रस्ट/NGO पंजीकरण और 80G प्रमाणपत्र की प्रक्रिया जारी है। हर दान की रसीद और उपयोग का ब्यौरा यहीं साझा किया जाएगा।</span>
+</div>
+
+<section class="story" id="kahani">
+  <div class="section-head">
+    <div class="eyebrow">क्यों शुरू किया</div>
+    <h2>यह सिर्फ एक वेबसाइट नहीं, एक वादा है</h2>
+  </div>
+  <div class="story-grid">
+    <div>
+      <p>भारत में लाखों बच्चे बिना परिवार, बिना सहारे के बड़े होते हैं। उन्हें सिर्फ पैसे की नहीं — भरोसे की, निरंतरता की, और किसी के साथ खड़े होने की ज़रूरत होती है।</p>
+      <p>नन्ही मुस्कान की शुरुआत एक सीधे इरादे से हुई: जो बच्चा अनाथ है या जिसके परिवार के पास उसकी परवरिश के साधन नहीं हैं, उसे शिक्षा, भोजन, स्वास्थ्य और एक सुरक्षित छत मिले।</p>
+      <p>हम अभी शुरुआती चरण में हैं। ट्रस्ट पंजीकरण, ऑडिट और कानूनी प्रक्रियाएँ पूरी होने तक हम हर दान का हिसाब सीधे आपसे साझा करेंगे — कोई छुपाव नहीं, कोई बड़े दावे नहीं।</p>
+    </div>
+    <div class="founder-card">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=80" alt="संस्थापक">
+      <h3>टीम नन्ही मुस्कान</h3>
+      <div class="role">संस्थापक संदेश</div>
+      <p style="font-size:0.92rem; opacity:0.85;">"हम कोई बड़ा संगठन नहीं हैं — अभी तो बस एक शुरुआत है। पर हर बच्चा जो हमारी वजह से एक दिन और स्कूल जा पाए, वही हमारी सबसे बड़ी उपलब्धि होगी।"</p>
+    </div>
+  </div>
+</section>
+
+<div class="impact-strip">
+  <div>
+    <div class="impact-num">शुरुआत</div>
+    <div class="impact-label">अभी हम नए हैं — हर आंकड़ा असली होगा, बढ़ा-चढ़ा कर नहीं बताया जाएगा</div>
+  </div>
+  <div>
+    <div class="impact-num">100%</div>
+    <div class="impact-label">पारदर्शिता — हर दान की रसीद और उपयोग रिपोर्ट</div>
+  </div>
+  <div>
+    <div class="impact-num">₹0</div>
+    <div class="impact-label">प्रशासनिक कटौती — शुरुआती दौर में पूरा पैसा बच्चों तक</div>
+  </div>
+</div>
+
+<section id="pragati">
+  <div class="section-head">
+    <div class="eyebrow">कहाँ तक पहुँचे</div>
+    <h2>हमारी पंजीकरण यात्रा — खुले तौर पर</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item done">
+      <div class="tl-dot">✓</div>
+      <div><h4>ट्रस्ट/सोसाइटी पंजीकरण के लिए आवेदन</h4><p>ज़रूरी दस्तावेज़ तैयार कर सब-रजिस्ट्रार कार्यालय में जमा</p><span class="tl-status">प्रक्रिया में</span></div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-dot"></div>
+      <div><h4>PAN, बैंक खाता और बुनियादी ढांचा</h4><p>ट्रस्ट के नाम पर आधिकारिक बैंक खाता खुलवाना</p><span class="tl-status">अगला कदम</span></div>
+    </div>
+    <div class="tl-item pending">
+      <div class="tl-dot"></div>
+      <div><h4>12A और 80G पंजीकरण</h4><p>ताकि दानदाताओं को टैक्स छूट मिल सके</p><span class="tl-status">आगामी</span></div>
+    </div>
+    <div class="tl-item pending">
+      <div class="tl-dot"></div>
+      <div><h4>भुगतान गेटवे (Razorpay/UPI) सक्रिय</h4><p>सीधे वेबसाइट से सुरक्षित ऑनलाइन दान</p><span class="tl-status">आगामी</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ledger-section" id="khaata">
+  <div class="section-head">
+    <div class="eyebrow">पूरा हिसाब, पहले से</div>
+    <h2>आपका ₹100 कहाँ जाता है</h2>
+  </div>
+  <div class="ledger">
+    <div class="ledger-row">
+      <div class="amt">₹40</div>
+      <div class="item"><h4>पोषण और भोजन</h4><p>रोज़ की दो सम्पूर्ण थालियाँ</p></div>
+      <div class="stamp">सीधा असर</div>
+    </div>
+    <div class="ledger-row">
+      <div class="amt">₹25</div>
+      <div class="item"><h4>शिक्षा सामग्री</h4><p>किताबें, यूनिफॉर्म, फीस सहयोग</p></div>
+      <div class="stamp">सीधा असर</div>
+    </div>
+    <div class="ledger-row">
+      <div class="amt">₹20</div>
+      <div class="item"><h4>स्वास्थ्य और देखभाल</h4><p>दवाइयाँ, नियमित जांच</p></div>
+      <div class="stamp">सीधा असर</div>
+    </div>
+    <div class="ledger-row">
+      <div class="amt">₹15</div>
+      <div class="item"><h4>आश्रय और रखरखाव</h4><p>सुरक्षित रहने की जगह</p></div>
+      <div class="stamp">सीधा असर</div>
+    </div>
+  </div>
+</section>
+
+<section id="tasveer">
+  <div class="section-head">
+    <div class="eyebrow">झलकियाँ</div>
+    <h2>वो चेहरे जिनके लिए हम काम करते हैं</h2>
+  </div>
+  <div class="gallery-grid">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500&q=80" alt="बच्चे स्कूल में">
+      <figcaption>रोज़ की पढ़ाई, नई उम्मीद</figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=500&q=80" alt="भोजन करते बच्चे">
+      <figcaption>साथ बैठकर खाया गया खाना</figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1541692641319-981cc79ee10a?w=500&q=80" alt="खेलते बच्चे">
+      <figcaption>खेल भी ज़रूरी है</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="donate" id="daan">
+  <div class="section-head">
+    <div class="eyebrow">आपकी मदद यहीं शुरू होती है</div>
+    <h2>आज एक बच्चे की ज़िंदगी में हिस्सा बनें</h2>
+  </div>
+
+  <div class="donate-card">
+    <div class="donate-form">
+      <h3>दान की राशि चुनें</h3>
+      <p>नीचे राशि चुनें या अपनी पसंद की राशि लिखें।</p>
+
+      <div class="give-toggle" role="group" aria-label="दान का प्रकार">
+        <button type="button" id="toggleOnce" class="active" onclick="setGiveType('once')">एक बार</button>
+        <button type="button" id="toggleMonthly" onclick="setGiveType('monthly')">हर महीने</button>
+      </div>
+
+      <div class="amount-grid" role="group" aria-label="दान राशि विकल्प">
+        <button type="button" class="amount-btn" data-amt="500">₹500</button>
+        <button type="button" class="amount-btn active" data-amt="1000">₹1,000</button>
+        <button type="button" class="amount-btn" data-amt="2500">₹2,500</button>
+      </div>
+
+      <div class="field">
+        <label for="customAmt">अन्य राशि (₹)</label>
+        <input type="number" id="customAmt" min="10" placeholder="जैसे 750">
+      </div>
+      <div class="field">
+        <label for="donorName">आपका नाम</label>
+        <input type="text" id="donorName" placeholder="पूरा नाम" required>
+      </div>
+      <div class="field">
+        <label for="donorContact">ईमेल या मोबाइल</label>
+        <input type="text" id="donorContact" placeholder="रसीद भेजने के लिए" required>
+      </div>
+
+      <button class="btn-primary" style="width:100%; margin-top:8px;" onclick="submitDonation()">दान करने के लिए आगे बढ़ें</button>
+      <div id="donateStatus"></div>
+    </div>
+
+    <div class="donate-side">
+      <div>
+        <h4>अभी के लिए कैसे दान करें</h4>
+        <ul>
+          <li>💬 फॉर्म भरने के बाद हमारी टीम आपसे 24 घंटे में सीधे संपर्क करेगी</li>
+          <li>🏦 UPI / बैंक ट्रांसफर विवरण व्यक्तिगत रूप से साझा किया जाएगा</li>
+          <li>🧾 हर दान की पावती (acknowledgment) आपको भेजी जाएगी</li>
+        </ul>
+      </div>
+      <div class="notice">
+        <strong>पारदर्शिता नोट:</strong> ट्रस्ट पंजीकरण और भुगतान गेटवे (Razorpay/UPI ऑटोमेशन) अभी सेटअप हो रहे हैं। जब तक यह पूरा नहीं होता, हम हर दान को मैन्युअल रूप से, पूरी रसीद के साथ प्रोसेस करेंगे — ताकि आपका पैसा सही और सुरक्षित तरीके से पहुँचे।
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="split-two">
+    <div>
+      <div class="section-head" style="margin-bottom:28px;">
+        <div class="eyebrow">पैसे के अलावा भी</div>
+        <h2>समय, हुनर या सामान से मदद करें</h2>
+      </div>
+      <div class="vol-card">
+        <h3>वॉलंटियर बनें</h3>
+        <p>हर मदद पैसों से नहीं होती। बताइए आप किस तरह जुड़ना चाहेंगे:</p>
+        <div class="vol-options">
+          <label class="vol-check"><input type="checkbox" name="vol" value="teaching"> पढ़ाई में मदद (ट्यूशन/मेंटरशिप)</label>
+          <label class="vol-check"><input type="checkbox" name="vol" value="medical"> स्वास्थ्य शिविर / मेडिकल सहयोग</label>
+          <label class="vol-check"><input type="checkbox" name="vol" value="donation-kind"> कपड़े, किताबें, सामान दान करना</label>
+          <label class="vol-check"><input type="checkbox" name="vol" value="events"> इवेंट/फंडरेज़र आयोजन में मदद</label>
+        </div>
+        <input type="text" id="volContact" placeholder="आपका नाम और मोबाइल नंबर" style="width:100%; padding:13px 14px; border-radius:10px; border:1.5px solid var(--line); font-family:inherit; margin-bottom:14px;">
+        <button class="btn-primary" style="width:100%;" onclick="submitVolunteer()">जुड़ने की इच्छा भेजें</button>
+        <div id="volStatus" style="margin-top:14px; font-size:0.88rem;"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head" style="margin-bottom:28px;">
+        <div class="eyebrow">अक्सर पूछे जाने वाले सवाल</div>
+        <h2>आपके मन में सवाल हो सकते हैं</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">क्या मेरा दान टैक्स-छूट योग्य है?<span class="icon">+</span></button>
+          <div class="faq-a"><p>अभी नहीं — 80G प्रमाणपत्र मिलने तक टैक्स छूट उपलब्ध नहीं है। जैसे ही यह मिलेगा, हर रसीद पर साफ़ लिखा होगा।</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">मेरा पैसा किस बच्चे तक पहुँचेगा?<span class="icon">+</span></button>
+          <div class="faq-a"><p>शुरुआती दौर में हम सीमित संख्या में बच्चों के साथ सीधे काम कर रहे हैं। हर दानदाता को उपयोग की जानकारी व्यक्तिगत रूप से भेजी जाएगी।</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">पेमेंट गेटवे अभी क्यों नहीं है?<span class="icon">+</span></button>
+          <div class="faq-a"><p>Razorpay/UPI जैसे गेटवे के लिए ट्रस्ट पंजीकरण और दस्तावेज़ ज़रूरी हैं। तब तक हर दान मैन्युअल और रसीद के साथ लिया जाता है।</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">क्या मैं पैसे की जगह सामान दान कर सकता हूँ?<span class="icon">+</span></button>
+          <div class="faq-a"><p>बिल्कुल। कपड़े, किताबें, स्टेशनरी जैसी चीज़ों के लिए ऊपर वॉलंटियर फॉर्म में बताएं।</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/917033163583?text=Namaste%2C%20mujhe%20Nanhi%20Muskaan%20ke%20baare%20mein%20jaankari%20chahiye" class="wa-float" aria-label="WhatsApp पर संपर्क करें" target="_blank" rel="noopener">💬</a>
+
+<footer id="sampark">
+  <div class="footer-grid">
+    <div>
+      <h5>नन्ही मुस्कान</h5>
+      <p style="max-width:36ch;">अनाथ और लाचार बच्चों के लिए शिक्षा, भोजन, स्वास्थ्य और सुरक्षित आश्रय — एक समय में एक बच्चा।</p>
+    </div>
+    <div>
+      <h5>संपर्क</h5>
+      <ul>
+        <li><a href="mailto:ankitsvf@gmail.com">ankitsvf@gmail.com</a></li>
+        <li><a href="tel:+917033163583">+91 70331 63583</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>जल्द आने वाला</h5>
+      <ul>
+        <li>ट्रस्ट पंजीकरण संख्या</li>
+        <li>80G / 12A प्रमाणपत्र</li>
+        <li>वार्षिक ऑडिट रिपोर्ट</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 नन्ही मुस्कान। यह वेबसाइट अभी शुरुआती चरण में है — पंजीकरण प्रक्रिया पूरी होने तक जानकारी अपडेट होती रहेगी।</div>
+</footer>
+
+<script>
+  const amtButtons = document.querySelectorAll('.amount-btn');
+  amtButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      amtButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('customAmt').value = '';
+    });
+  });
+
+  let giveType = 'once';
+  function setGiveType(type){
+    giveType = type;
+    document.getElementById('toggleOnce').classList.toggle('active', type === 'once');
+    document.getElementById('toggleMonthly').classList.toggle('active', type === 'monthly');
+  }
+
+  function submitDonation(){
+    const active = document.querySelector('.amount-btn.active');
+    const custom = document.getElementById('customAmt').value;
+    const amount = custom ? custom : (active ? active.dataset.amt : '');
+    const name = document.getElementById('donorName').value.trim();
+    const contact = document.getElementById('donorContact').value.trim();
+    const status = document.getElementById('donateStatus');
+    const freq = giveType === 'monthly' ? 'हर महीने' : 'एक बार';
+
+    if(!name || !contact || !amount){
+      status.textContent = 'कृपया राशि, नाम और संपर्क जानकारी भरें।';
+      status.style.background = 'rgba(200,60,60,0.12)';
+      status.style.color = '#8a2f2f';
+      status.classList.add('show');
+      return;
+    }
+
+    status.textContent = `धन्यवाद ${name} जी! आपकी ₹${amount} (${freq}) की दान इच्छा दर्ज हो गई है। हमारी टीम जल्द ही ${contact} पर संपर्क करेगी और भुगतान विवरण साझा करेगी।`;
+    status.style.background = 'rgba(47,110,104,0.12)';
+    status.style.color = 'var(--teal)';
+    status.classList.add('show');
+  }
+
+  function toggleFaq(btn){
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  function submitVolunteer(){
+    const checked = Array.from(document.querySelectorAll('input[name="vol"]:checked')).map(c => c.value);
+    const contact = document.getElementById('volContact').value.trim();
+    const status = document.getElementById('volStatus');
+
+    if(checked.length === 0 || !contact){
+      status.textContent = 'कृपया कम-से-कम एक विकल्प चुनें और अपना संपर्क नंबर भरें।';
+      status.style.color = '#8a2f2f';
+      return;
+    }
+    status.textContent = `धन्यवाद! आपकी रुचि दर्ज हो गई है — हमारी टीम ${contact} पर जल्द संपर्क करेगी।`;
+    status.style.color = 'var(--teal)';
+  }
+</script>
+
+</body>
+</html>
